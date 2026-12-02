@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   siteConfig,
-  productCategories,
+  homeCategories,
   timelineMilestones,
 } from "@/data/siteData";
 import Navbar from "./Navbar";
@@ -72,51 +73,53 @@ export default function HomeClient() {
           <div className="container">
             <div className="section-header">
               <span className="section-eyebrow">Our Machinery</span>
-              <h2 className="section-title">Industrial Product Range</h2>
+              <span className="section-eyebrow">What We Deal In</span>
+              <h2 className="section-title">Product Categories</h2>
               <p className="section-subtitle">
-                Explore our flagship Tekbond lineup and supporting industrial machinery.
+                Explore our core product categories—from commercial large-format printers to Saint-Gobain Tekbond sealants and custom bags.
               </p>
             </div>
 
-            {productCategories.map((category) => (
-              <div className="category-block" id={category.id} key={category.id}>
-                <h3 className="category-heading">
-                  <span>{category.title}</span>
-                </h3>
-                <div className="products-grid">
-                  {category.products.map((product) => (
-                    <article className="product-card" key={product.name}>
-                      <div
-                        className="img-placeholder product-card-img"
-                        role="img"
-                        aria-label={`${product.name} placeholder`}
+            <div className="products-grid">
+              {homeCategories.map((category) => (
+                <article className="product-card" key={category.id} id={category.id}>
+                  <div className="product-card-img" style={{ overflow: "hidden", background: "#f4f6f8", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    {category.image ? (
+                      <img
+                        src={category.image}
+                        alt={category.title}
+                        style={{ width: "100%", height: "100%", objectFit: "contain", padding: "12px" }}
+                      />
+                    ) : (
+                      <span style={{ color: "#6b7280", fontWeight: 600, fontSize: "0.95rem" }}>
+                        {category.title}
+                      </span>
+                    )}
+                  </div>
+                  <div className="product-card-body">
+                    <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--accent, #e63946)", textTransform: "uppercase" }}>
+                      {category.count}
+                    </span>
+                    <h4 className="product-card-title">{category.title}</h4>
+                    <p className="product-card-desc">{category.description}</p>
+                    <div className="product-card-footer">
+                      <Link
+                        href={`/products?category=${encodeURIComponent(category.categoryKey)}`}
+                        className="btn btn-secondary"
                       >
-                        <span>{product.imageLabel}</span>
-                      </div>
-                      <div className="product-card-body">
-                        <h4 className="product-card-title">{product.name}</h4>
-                        <p className="product-card-desc">{product.description}</p>
-                        {product.subProducts.length > 0 && (
-                          <ul className="subproduct-list">
-                            {product.subProducts.map((sub) => (
-                              <li key={sub}>{sub}</li>
-                            ))}
-                          </ul>
-                        )}
-                        <div className="product-card-footer">
-                          <a
-                            href={product.ctaHref}
-                            className={`btn ${product.isPrimary ? "btn-secondary" : "btn-outline"}`}
-                          >
-                            Know More
-                          </a>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            ))}
+                        Explore Category
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div style={{ textAlign: "center", marginTop: "36px" }}>
+              <Link href="/products" className="btn btn-primary">
+                View All Products &amp; Pricing
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -202,7 +205,7 @@ export default function HomeClient() {
           <div className="footer-grid">
             <div>
               <div className="footer-brand">{siteConfig.logoText}</div>
-              <p>{siteConfig.tagline}</p>
+              <p>Since {siteConfig.founded} &bull; GST: {siteConfig.gst}</p>
               <div className="social-links" style={{ marginTop: "16px" }}>
                 <a href="#facebook" aria-label="Facebook">f</a>
                 <a href="#linkedin" aria-label="LinkedIn">in</a>
