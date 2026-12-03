@@ -212,11 +212,14 @@ export default function HomeClient() {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <div className="footer-brand" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <div
+                className="footer-brand"
+                style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: "12px" }}
+              >
                 <img
                   src="/logo.jpeg"
                   alt={siteConfig.companyName}
-                  style={{ height: "36px", width: "auto", borderRadius: "6px", objectFit: "contain" }}
+                  style={{ height: "48px", width: "auto", flexShrink: 0, borderRadius: "6px", objectFit: "contain" }}
                 />
                 <span>{siteConfig.logoText}</span>
               </div>

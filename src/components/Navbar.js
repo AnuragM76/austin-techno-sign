@@ -11,11 +11,15 @@ export default function Navbar({ onOpenQuote }) {
   return (
     <header className="navbar">
       <div className="container nav-inner">
-        <Link href="/" className="logo" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <Link
+          href="/"
+          className="logo"
+          style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: "12px" }}
+        >
           <img
             src="/logo.jpeg"
             alt={siteConfig.companyName}
-            style={{ height: "38px", width: "auto", borderRadius: "6px", objectFit: "contain" }}
+            style={{ height: "52px", width: "auto", flexShrink: 0, borderRadius: "6px", objectFit: "contain" }}
           />
           <span>{siteConfig.logoText}</span>
           {siteConfig.tagline ? <span className="logo-tagline">{siteConfig.tagline}</span> : null}
