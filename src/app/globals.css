@@ -248,17 +248,19 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 76px;
+  min-height: 76px;
   gap: 16px;
 }
 
 .logo {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--color-primary);
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  white-space: nowrap;
   line-height: 1.1;
 }
 

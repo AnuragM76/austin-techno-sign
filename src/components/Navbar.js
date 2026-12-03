@@ -47,7 +47,7 @@ export default function Navbar({ onOpenQuote }) {
                   }
                 }}
               >
-                Products &#9662;
+                Products
               </Link>
               <ul className="dropdown-menu">
                 <li>
