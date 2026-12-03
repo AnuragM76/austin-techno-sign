@@ -1,9 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { catalogProducts, siteConfig } from "@/data/siteData";
 
-export default function LeadForm({ idPrefix = "contact", submitLabel = "Send Message", rows = 4 }) {
+export default function LeadForm({
+  idPrefix = "contact",
+  submitLabel = "Send via WhatsApp",
+  defaultProduct = "",
+}) {
   const [status, setStatus] = useState("");
+  const [selectedProductName, setSelectedProductName] = useState(defaultProduct);
+
+  useEffect(() => {
+    setSelectedProductName(defaultProduct);
+  }, [defaultProduct]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -13,11 +23,35 @@ export default function LeadForm({ idPrefix = "contact", submitLabel = "Send Mes
       return;
     }
 
-    // BACKEND INTEGRATION POINT:
-    // Replace with fetch("/api/inquiry", { method: "POST", body: new FormData(form) })
-    setStatus(
-      "Thank you! Your inquiry has been received. (Placeholder handler — connect to your backend or email service.)"
-    );
+    const data = new FormData(form);
+    const name = data.get("name");
+    const email = data.get("email");
+    const phone = data.get("phone");
+    const company = data.get("company") || "N/A";
+    const country = data.get("country");
+    const productName = data.get("product");
+    const quantity = data.get("quantity");
+
+    const selectedProduct = catalogProducts.find((p) => p.name === productName);
+    const priceNote = selectedProduct ? ` (Listed Price: ${selectedProduct.price})` : "";
+
+    const whatsappText = [
+      `Hello ${siteConfig.companyName},`,
+      `I would like to request a quote for: *${productName}*${priceNote}.`,
+      `• Quantity / Requirement Needed: ${quantity}`,
+      ``,
+      `*Customer Details:*`,
+      `• Name: ${name}`,
+      `• Phone: ${phone}`,
+      `• Email: ${email}`,
+      `• Company: ${company}`,
+      `• Country: ${country}`,
+    ].join("\n");
+
+    const url = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    setStatus("Opening WhatsApp with your quote request...");
     form.reset();
   };
 
@@ -46,17 +80,32 @@ export default function LeadForm({ idPrefix = "contact", submitLabel = "Send Mes
         </div>
         <div className="form-group">
           <label htmlFor={`${idPrefix}Product`}>Product Interested In *</label>
-          <select id={`${idPrefix}Product`} name="product" required>
+          <select
+            id={`${idPrefix}Product`}
+            name="product"
+            value={selectedProductName}
+            onChange={(e) => setSelectedProductName(e.target.value)}
+            style={{ width: "100%", maxWidth: "100%", boxSizing: "border-box" }}
+            required
+          >
             <option value="">Select a product...</option>
-            <option value="Tekbond Full Range">Tekbond Full Range</option>
-            <option value="Placeholder Product 2">[Placeholder Product 2]</option>
-            <option value="Placeholder Product 3">[Placeholder Product 3]</option>
-            <option value="Placeholder Product 4">[Placeholder Product 4]</option>
+            {catalogProducts.map((p) => (
+              <option key={p.id} value={p.name}>
+                {p.name} ({p.price})
+              </option>
+            ))}
           </select>
         </div>
         <div className="form-group full-width">
-          <label htmlFor={`${idPrefix}Message`}>Message *</label>
-          <textarea id={`${idPrefix}Message`} name="message" rows={rows} required />
+          <label htmlFor={`${idPrefix}Quantity`}>Quantity / Requirement Needed *</label>
+          <input
+            type="number"
+            min="1"
+            id={`${idPrefix}Quantity`}
+            name="quantity"
+            placeholder="Enter number of units/pieces needed"
+            required
+          />
         </div>
       </div>
 

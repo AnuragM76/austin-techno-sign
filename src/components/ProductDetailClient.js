@@ -8,6 +8,8 @@ import { siteConfig } from "@/data/siteData";
 
 export default function ProductDetailClient({ product, relatedProducts }) {
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const gallery = product.images && product.images.length > 0 ? product.images : product.image ? [product.image] : [];
+  const [activeImage, setActiveImage] = useState(gallery[0] || null);
 
   return (
     <>
@@ -61,31 +63,60 @@ export default function ProductDetailClient({ product, relatedProducts }) {
               }}
             >
               {/* Left: Studio Image */}
-              <div
-                style={{
-                  background: "#f4f6f8",
-                  borderRadius: "10px",
-                  minHeight: "320px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  padding: "24px",
-                }}
-              >
-                {product.image ? (
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    style={{
-                      maxWidth: "100%",
-                      maxHeight: "360px",
-                      objectFit: "contain",
-                    }}
-                  />
-                ) : (
-                  <span style={{ color: "#6b7280", fontWeight: 600, fontSize: "1.1rem" }}>
-                    {product.name}
-                  </span>
+              <div>
+                <div
+                  style={{
+                    background: "#f4f6f8",
+                    borderRadius: "10px",
+                    minHeight: "320px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "24px",
+                  }}
+                >
+                  {activeImage ? (
+                    <img
+                      src={activeImage}
+                      alt={product.name}
+                      style={{
+                        maxWidth: "100%",
+                        maxHeight: "360px",
+                        objectFit: "contain",
+                      }}
+                    />
+                  ) : (
+                    <span style={{ color: "#6b7280", fontWeight: 600, fontSize: "1.1rem" }}>
+                      {product.name}
+                    </span>
+                  )}
+                </div>
+                {gallery.length > 1 && (
+                  <div style={{ display: "flex", gap: "10px", marginTop: "12px", justifyContent: "center" }}>
+                    {gallery.map((imgUrl, idx) => (
+                      <button
+                        key={imgUrl}
+                        type="button"
+                        onClick={() => setActiveImage(imgUrl)}
+                        style={{
+                          width: "64px",
+                          height: "64px",
+                          padding: "4px",
+                          borderRadius: "8px",
+                          border: activeImage === imgUrl ? "2px solid var(--accent, #e63946)" : "1px solid #d1d5db",
+                          background: "#ffffff",
+                          cursor: "pointer",
+                          overflow: "hidden",
+                        }}
+                      >
+                        <img
+                          src={imgUrl}
+                          alt={`${product.name} view ${idx + 1}`}
+                          style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                        />
+                      </button>
+                    ))}
+                  </div>
                 )}
               </div>
 
@@ -148,16 +179,6 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                   >
                     Request a Quote
                   </button>
-                  <a
-                    href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-                      `Hello, I would like a quote/details for ${product.name} (${product.price}).`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-secondary"
-                  >
-                    WhatsApp Inquiry
-                  </a>
                   <Link href="/products" className="btn btn-outline">
                     All Products
                   </Link>
@@ -166,7 +187,7 @@ export default function ProductDetailClient({ product, relatedProducts }) {
             </div>
 
             {/* Technical Specifications */}
-            {product.specs && (
+            {(product.specGroups || product.specs) && (
               <div
                 style={{
                   marginTop: "32px",
@@ -176,47 +197,92 @@ export default function ProductDetailClient({ product, relatedProducts }) {
                   boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
                 }}
               >
-                <h2 style={{ fontSize: "1.35rem", fontWeight: 700, marginBottom: "16px", color: "#111827" }}>
+                <h2 style={{ fontSize: "1.45rem", fontWeight: 700, marginBottom: "20px", color: "#111827" }}>
                   Technical Specifications
                 </h2>
-                <div style={{ overflowX: "auto" }}>
-                  <table
-                    style={{
-                      width: "100%",
-                      borderCollapse: "collapse",
-                      fontSize: "0.95rem",
-                    }}
-                  >
-                    <thead>
-                      <tr style={{ background: "#0f172a", color: "#ffffff", textAlign: "left" }}>
-                        <th style={{ padding: "12px 16px", width: "40%", fontWeight: 600 }}>
-                          Specification
-                        </th>
-                        <th style={{ padding: "12px 16px", fontWeight: 600 }}>
-                          Details
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {Object.entries(product.specs).map(([key, val], idx) => (
-                        <tr
-                          key={key}
+
+                {product.specGroups ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+                    {product.specGroups.map((group) => (
+                      <div key={group.title}>
+                        <h3
                           style={{
-                            background: idx % 2 === 0 ? "#ffffff" : "#f8fafc",
-                            borderBottom: "1px solid #e5e7eb",
+                            fontSize: "1.05rem",
+                            fontWeight: 700,
+                            color: "#0f172a",
+                            marginBottom: "10px",
+                            paddingBottom: "6px",
+                            borderBottom: "2px solid var(--accent, #e63946)",
+                            display: "inline-block",
                           }}
                         >
-                          <td style={{ padding: "12px 16px", color: "#4b5563", fontWeight: 600 }}>
-                            {key}
-                          </td>
-                          <td style={{ padding: "12px 16px", color: "#111827" }}>
-                            {val}
-                          </td>
+                          {group.title}
+                        </h3>
+                        <div style={{ overflowX: "auto" }}>
+                          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.95rem" }}>
+                            <tbody>
+                              {group.rows.map(([key, val], idx) => (
+                                <tr
+                                  key={key}
+                                  style={{
+                                    background: idx % 2 === 0 ? "#f8fafc" : "#ffffff",
+                                    borderBottom: "1px solid #e5e7eb",
+                                  }}
+                                >
+                                  <td style={{ padding: "11px 16px", width: "40%", color: "#4b5563", fontWeight: 600 }}>
+                                    {key}
+                                  </td>
+                                  <td style={{ padding: "11px 16px", color: "#111827" }}>
+                                    {val}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div style={{ overflowX: "auto" }}>
+                    <table
+                      style={{
+                        width: "100%",
+                        borderCollapse: "collapse",
+                        fontSize: "0.95rem",
+                      }}
+                    >
+                      <thead>
+                        <tr style={{ background: "#0f172a", color: "#ffffff", textAlign: "left" }}>
+                          <th style={{ padding: "12px 16px", width: "40%", fontWeight: 600 }}>
+                            Specification
+                          </th>
+                          <th style={{ padding: "12px 16px", fontWeight: 600 }}>
+                            Details
+                          </th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody>
+                        {Object.entries(product.specs).map(([key, val], idx) => (
+                          <tr
+                            key={key}
+                            style={{
+                              background: idx % 2 === 0 ? "#ffffff" : "#f8fafc",
+                              borderBottom: "1px solid #e5e7eb",
+                            }}
+                          >
+                            <td style={{ padding: "12px 16px", color: "#4b5563", fontWeight: 600 }}>
+                              {key}
+                            </td>
+                            <td style={{ padding: "12px 16px", color: "#111827" }}>
+                              {val}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </div>
             )}
 
@@ -273,7 +339,11 @@ export default function ProductDetailClient({ product, relatedProducts }) {
         </section>
       </main>
 
-      <QuoteModal isOpen={quoteOpen} onClose={() => setQuoteOpen(false)} />
+      <QuoteModal
+        isOpen={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        defaultProduct={product.name}
+      />
     </>
   );
 }

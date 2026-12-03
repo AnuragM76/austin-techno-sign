@@ -118,7 +118,8 @@ export default function ProductsClient() {
               <div className="products-grid">
                 {filteredProducts.map((product) => (
                   <article className="product-card" key={product.id}>
-                    <div
+                    <Link
+                      href={`/products/${product.id}`}
                       className="product-card-img"
                       style={{
                         overflow: "hidden",
@@ -144,7 +145,7 @@ export default function ProductsClient() {
                           {product.name}
                         </span>
                       )}
-                    </div>
+                    </Link>
                     <div className="product-card-body">
                       <span
                         style={{
@@ -157,7 +158,12 @@ export default function ProductsClient() {
                         {product.category}
                       </span>
                       <h2 className="product-card-title" style={{ fontSize: "1.1rem" }}>
-                        {product.name}
+                        <Link
+                          href={`/products/${product.id}`}
+                          style={{ color: "inherit", textDecoration: "none" }}
+                        >
+                          {product.name}
+                        </Link>
                       </h2>
                       <p
                         style={{

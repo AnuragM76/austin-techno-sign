@@ -25,6 +25,7 @@ export const heroSlides = [
     subtitle: siteConfig.heroSubheadline,
     ctaText: "Explore Products",
     ctaHref: "/products",
+    image: "/products/printers/t8-pro-plus-320-li-m.webp",
   },
   {
     badge: "Large Format Printers",
@@ -33,6 +34,7 @@ export const heroSlides = [
       "3.2m to 5.0m industrial printers engineered for flex, vinyl, backlit film, canvas, and high-volume signage.",
     ctaText: "View Printers",
     ctaHref: "/products?category=Large+Format+Printers",
+    image: "/products/printers/s12-ult-530.webp",
   },
   {
     badge: "Tekbond Sealants & Adhesives",
@@ -41,6 +43,7 @@ export const heroSlides = [
       "Silicone sealants, PU25/PU40 polyurethane sealants, expanding PU foam, hot melt adhesives, and spray paints.",
     ctaText: "Request a Quote",
     ctaHref: "#contact",
+    image: "/products/gallery/img_3084.webp",
   },
 ];
 
@@ -77,7 +80,7 @@ export const homeCategories = [
     id: "inks-and-consumables",
     title: "Printing Inks & Consumables",
     categoryKey: "Printing Ink",
-    image: "/products/printers/hp-pro-320.webp",
+    image: "/products/inks/ink1.webp",
     description:
       "CMYK solvent inks compatible with Konica 512i 30PL print heads for flex, vinyl, backlit, and canvas.",
     count: "2 Products",
@@ -95,7 +98,7 @@ export const homeCategories = [
     id: "custom-bags",
     title: "Bags & Laptop Backpacks",
     categoryKey: "Bags",
-    image: null,
+    image: "/products/bags/laptopbag.webp",
     description:
       "Customizable college bags, laptop backpacks, travel bags, gym bags, luggage bags, and school bags.",
     count: "6 Products",
@@ -112,16 +115,50 @@ export const catalogProducts = [
     price: "₹ 12,50,000/Piece",
     image: "/products/printers/t8-pro-plus-320-li-m.webp",
     description:
-      "SPT 3200 mm (10.5 ft) solvent printer with 8 print heads, 260 m²/hr speed, 480x720 dpi resolution, 30 pl droplet volume, and 1-year warranty for flex, vinyl, canvas, and mesh.",
-    specs: {
-      "Print Width": "3200 mm (10.5 ft)",
-      "Printheads": "8 Print Heads",
-      "Print Speed": "Up to 260 m²/hr",
-      "Resolution": "480 x 720 dpi",
-      "Drop Volume": "30 PL",
-      "Ink Type": "Solvent (CMYK)",
-      "Warranty": "1 Year",
-    },
+      "SPT 3300 mm large-format solvent printer with 8 print heads (KM512i-30PL / KM1024i-13PL / KM1024i-30PL), negative pressure ink system, BYHX board, touch screen & bracket, and segmented intelligent infrared heating system.",
+    specGroups: [
+      {
+        title: "Overview & Core Configuration",
+        rows: [
+          ["Machine Type", "Wide-Format Roll-to-Roll Solvent Printer (3300mm class)"],
+          ["Head Model", "KM512i-30PL / KM1024i-13PL / KM1024i-30PL"],
+          ["Printhead Quantity", "8 Printheads"],
+          ["Print Width", "3300 mm (3.3 meters)"],
+          ["Peak Output", "Up to 600 m²/h (KM-HS1000) / 280 m²/h (KM512i-30PL)"],
+          ["Ink System", "Negative pressure ink system"],
+          ["Control Board", "BYHX"],
+        ],
+      },
+      {
+        title: "Print Speed & Pass Modes",
+        rows: [
+          ["KM-HS1000 (1 Pass)", "360 × 360 dpi — Up to 600 m²/h | 480 × 360 dpi — Up to 480 m²/h"],
+          ["KM-HS1000 (2 Pass)", "360 × 720 dpi — Up to 280 m²/h | 480 × 720 dpi — Up to 240 m²/h"],
+          ["KM512i-30PL (2 Pass)", "360 × 360 dpi — Up to 280 m²/h | 480 × 360 dpi — Up to 240 m²/h"],
+          ["KM512i-30PL (3 Pass)", "360 × 540 dpi — Up to 180 m²/h | 480 × 540 dpi — Up to 140 m²/h"],
+        ],
+      },
+      {
+        title: "Technical Specifications",
+        rows: [
+          ["Drop Volume", "13PL / 30PL"],
+          ["RIP Software", "Ultra Print / Main Top / Photo Print"],
+          ["Drying System", "Infrared-heater fan with segmented intelligent infrared heating"],
+          ["Electricity Requirement", "220V / 60A / 50Hz"],
+          ["Machine Max Power", "14,895W (Printing: 1,150W, Front & Rear Heater: 3,750W, IR Heater: 10,000W)"],
+          ["Mechanical Build", "Touch screen & bracket & Segmented intelligent infrared heating system"],
+        ],
+      },
+      {
+        title: "Dimensions & Weight",
+        rows: [
+          ["Machine Body Size", "4950 × 940 × 1600 mm (L×W×H)"],
+          ["Package Size", "5600 × 760 × 1260 mm (L×W×H)"],
+          ["Net Weight", "1200 kg"],
+          ["Gross Weight", "1300 kg"],
+        ],
+      },
+    ],
   },
   {
     id: "t8-pro-512i",
@@ -130,16 +167,49 @@ export const catalogProducts = [
     price: "₹ 11,50,000/Piece",
     image: "/products/printers/t8-pro-320512i.webp",
     description:
-      "SPT 3300 mm solvent large-format printer with 8 print heads, 260 m²/hr speed, 480x720 dpi resolution, 30 pl droplet volume, and 1-year warranty for banners and signage.",
-    specs: {
-      "Print Width": "3300 mm",
-      "Printheads": "8 x KM512i",
-      "Print Speed": "Up to 260 m²/hr",
-      "Resolution": "480 x 720 dpi",
-      "Drop Volume": "30 PL",
-      "Ink Type": "Solvent (CMYK)",
-      "Warranty": "1 Year",
-    },
+      "SPT 3300 mm large-format solvent printer with 8 KM512i-30PL print heads, up to 280 m²/h print speed, negative pressure ink system, BYHX board, infrared-heater fan drying, and touch screen control.",
+    specGroups: [
+      {
+        title: "Overview & Core Configuration",
+        rows: [
+          ["Machine Type", "Wide-Format Roll-to-Roll Solvent Printer (3300mm class)"],
+          ["Head Model", "KM512i-30PL"],
+          ["Printhead Quantity", "8 Printheads"],
+          ["Print Width", "3300 mm (3.3 meters)"],
+          ["Peak Output", "Up to 280 m²/h (2pass 360×360dpi)"],
+          ["Ink System", "Negative pressure ink system"],
+          ["Control Board", "BYHX"],
+        ],
+      },
+      {
+        title: "Print Speed & Pass Modes",
+        rows: [
+          ["KM512i-30PL (2 Pass)", "360 × 360 dpi — Up to 280 m²/h | 480 × 360 dpi — Up to 280 m²/h"],
+          ["KM512i-30PL (3 Pass)", "360 × 540 dpi — Up to 180 m²/h | 480 × 540 dpi — Up to 140 m²/h"],
+          ["KM512i-30PL (4 Pass)", "480 × 720 dpi — Up to 110 m²/h"],
+        ],
+      },
+      {
+        title: "Technical Specifications",
+        rows: [
+          ["Drop Volume", "30PL"],
+          ["RIP Software", "Ultra Print / Main Top / Photo Print"],
+          ["Drying System", "Infrared-heater fan"],
+          ["Electricity Requirement", "220V / 60A / 50Hz"],
+          ["Machine Max Power", "9,095W (Printing: 1,145W, Front & Rear Heater: 3,750W, IR Heater: 4,200W)"],
+          ["Configuration", "Touch screen"],
+        ],
+      },
+      {
+        title: "Dimensions & Weight",
+        rows: [
+          ["Machine Body Size", "4750 × 940 × 1400 mm (L×W×H)"],
+          ["Package Size", "5400 × 750 × 1130 mm (L×W×H)"],
+          ["Net Weight", "1035 kg"],
+          ["Gross Weight", "1135 kg"],
+        ],
+      },
+    ],
   },
   {
     id: "s8-pro-530",
@@ -148,14 +218,50 @@ export const catalogProducts = [
     price: "₹ 28,00,000/Piece",
     image: "/products/printers/s8-pro-530m.webp",
     description:
-      "SPT 5000 mm (16.4 ft) commercial solvent printer with 8 print heads and 280 m²/hr speed for backlit film, vinyl, and one-way vision media.",
-    specs: {
-      "Print Width": "5000 mm (16.4 ft)",
-      "Printheads": "8 Print Heads",
-      "Print Speed": "Up to 280 m²/hr",
-      "Media": "Backlit Film, Vinyl, One-Way Vision, Flex",
-      "Ink Type": "Solvent (CMYK)",
-    },
+      "SPT 5296 mm (5.3m) heavy-duty commercial solvent printer with 8 print heads, negative pressure ink system, BYHX board, 6300mm unbroken whole THK linear guide rail, and segmented intelligent infrared heating.",
+    specGroups: [
+      {
+        title: "Overview & Core Configuration",
+        rows: [
+          ["Machine Type", "Wide-Format Roll-to-Roll Solvent Printer (5300mm class)"],
+          ["Head Model", "KM512i-30PL / KM1024i-13PL / KM1024i-30PL"],
+          ["Printhead Quantity", "8 Printheads"],
+          ["Print Width", "5296 mm (5.3 meters)"],
+          ["Peak Output", "Up to 600 m²/h (KM-HS1000) / 280 m²/h (KM512i-30PL)"],
+          ["Ink System", "Negative pressure ink system"],
+          ["Control Board", "BYHX"],
+        ],
+      },
+      {
+        title: "Print Speed & Pass Modes",
+        rows: [
+          ["KM-HS1000 (1 Pass)", "360 × 360 dpi — Up to 600 m²/h | 480 × 360 dpi — Up to 480 m²/h"],
+          ["KM-HS1000 (2 Pass)", "360 × 720 dpi — Up to 280 m²/h | 480 × 720 dpi — Up to 240 m²/h"],
+          ["KM512i-30PL (2 Pass)", "360 × 360 dpi — Up to 280 m²/h | 480 × 360 dpi — Up to 240 m²/h"],
+          ["KM512i-30PL (3 Pass)", "360 × 540 dpi — Up to 180 m²/h | 480 × 540 dpi — Up to 140 m²/h"],
+        ],
+      },
+      {
+        title: "Technical Specifications",
+        rows: [
+          ["Drop Volume", "13PL / 30PL"],
+          ["RIP Software", "Ultra Print / Main Top / Photo Print"],
+          ["Drying System", "Infrared-heater fan with segmented intelligent infrared heating"],
+          ["Electricity Requirement", "220V / 60A / 50Hz"],
+          ["Machine Max Power", "19,200W (Printing: 1,700W, Front & Rear Heater: 5,500W, IR Heater: 12,000W)"],
+          ["Configuration", "Touch screen & bracket, Segmented intelligent IR heating, 1 pc 6300mm THK linear guide rail"],
+        ],
+      },
+      {
+        title: "Dimensions & Weight",
+        rows: [
+          ["Machine Body Size", "7530 × 1050 × 1835 mm (L×W×H)"],
+          ["Package Size", "7850 × 1200 × 2100 mm (L×W×H)"],
+          ["Net Weight", "2200 kg"],
+          ["Gross Weight", "2900 kg"],
+        ],
+      },
+    ],
   },
   {
     id: "t4-512i",
@@ -164,13 +270,48 @@ export const catalogProducts = [
     price: "₹ 10,50,000/Piece",
     image: "/products/printers/t4-512i.webp",
     description:
-      "HP 2100 mm (6.9 ft) CMYK solvent printer with 4 KM512i-30PL print heads and 5-10 m²/hr speed suitable for acrylic, banners, and promotional graphics.",
-    specs: {
-      "Print Width": "2100 mm (6.9 ft)",
-      "Printheads": "4 x KM512i-30PL",
-      "Print Speed": "5 - 10 m²/hr",
-      "Ink Type": "Solvent (CMYK)",
-    },
+      "SPT 3300 mm solvent printer equipped with 4 KM512i-30PL print heads, negative pressure ink system for continuous printing without nozzle missing, double row fan drying, and BYHX board.",
+    specGroups: [
+      {
+        title: "Overview & Core Configuration",
+        rows: [
+          ["Machine Type", "Wide-Format Roll-to-Roll Solvent Printer (3300mm class)"],
+          ["Head Model", "KM512i-30PL"],
+          ["Printhead Quantity", "4 Printheads"],
+          ["Print Width", "3300 mm (3.3 meters)"],
+          ["Peak Output", "Up to 140 m²/h (2pass 360×360dpi)"],
+          ["Ink System", "Negative pressure ink system"],
+          ["Control Board", "BYHX"],
+        ],
+      },
+      {
+        title: "Print Speed & Pass Modes",
+        rows: [
+          ["KM512i-30PL (2 Pass)", "360 × 360 dpi — Up to 140 m²/h | 480 × 360 dpi — Up to 120 m²/h"],
+          ["KM512i-30PL (3 Pass)", "360 × 540 dpi — Up to 90 m²/h | 480 × 540 dpi — Up to 70 m²/h"],
+          ["KM512i-30PL (4 Pass)", "480 × 720 dpi — Up to 55 m²/h"],
+        ],
+      },
+      {
+        title: "Technical Specifications",
+        rows: [
+          ["Drop Volume", "30PL"],
+          ["RIP Software", "Ultra Print / Main Top / Photo Print"],
+          ["Drying System", "Double row fan"],
+          ["Electricity Requirement", "220V / 60A / 50Hz"],
+          ["Printing System Power", "4,000W"],
+        ],
+      },
+      {
+        title: "Dimensions & Weight",
+        rows: [
+          ["Machine Body Size", "4450 × 940 × 1300 mm (L×W×H)"],
+          ["Package Size", "5050 × 750 × 1130 mm (L×W×H)"],
+          ["Net Weight", "800 kg"],
+          ["Gross Weight", "900 kg"],
+        ],
+      },
+    ],
   },
   {
     id: "t8-pro-1024i",
@@ -179,14 +320,48 @@ export const catalogProducts = [
     price: "₹ 14,50,000/Piece",
     image: "/products/printers/t8-pro-3201024i.webp",
     description:
-      "SPT 3200 mm (10.5 ft) solvent printer with 8 print heads, 240 m²/hr speed, and 480x720 dpi resolution for flex banner, fabric, vinyl, canvas, and wallpaper.",
-    specs: {
-      "Print Width": "3200 mm (10.5 ft)",
-      "Printheads": "8 x KM1024i",
-      "Print Speed": "Up to 240 m²/hr",
-      "Resolution": "480 x 720 dpi",
-      "Ink Type": "Solvent (CMYK)",
-    },
+      "SPT 3300 mm high-speed solvent printer with 8 KM1024i (13PL/30PL) print heads, negative pressure ink system, BYHX board, touch screen, and segmented intelligent infrared heating system.",
+    specGroups: [
+      {
+        title: "Overview & Core Configuration",
+        rows: [
+          ["Machine Type", "Wide-Format Roll-to-Roll Solvent Printer (3300mm class)"],
+          ["Head Model", "KM1024i-13PL / KM1024i-30PL"],
+          ["Printhead Quantity", "8 Printheads"],
+          ["Print Width", "3300 mm (3.3 meters)"],
+          ["Peak Output", "Up to 600 m²/h (KM-HS1000 1pass)"],
+          ["Ink System", "Negative pressure ink system"],
+          ["Control Board", "BYHX"],
+        ],
+      },
+      {
+        title: "Print Speed & Pass Modes",
+        rows: [
+          ["KM-HS1000 (1 Pass)", "360 × 360 dpi — Up to 600 m²/h | 480 × 360 dpi — Up to 480 m²/h"],
+          ["KM-HS1000 (2 Pass)", "360 × 720 dpi — Up to 280 m²/h | 480 × 720 dpi — Up to 240 m²/h"],
+        ],
+      },
+      {
+        title: "Technical Specifications",
+        rows: [
+          ["Drop Volume", "13PL / 30PL"],
+          ["RIP Software", "Ultra Print / Main Top / Photo Print"],
+          ["Drying System", "Infrared-heater fan with segmented intelligent infrared heating"],
+          ["Electricity Requirement", "220V / 60A / 50Hz"],
+          ["Machine Max Power", "13,295W (Printing: 1,150W, Front & Rear Heater: 3,750W, IR Heater: 8,400W)"],
+          ["Configuration", "Touch screen & Segmented intelligent infrared heating system"],
+        ],
+      },
+      {
+        title: "Dimensions & Weight",
+        rows: [
+          ["Machine Body Size", "4750 × 940 × 1400 mm (L×W×H)"],
+          ["Package Size", "5400 × 750 × 1130 mm (L×W×H)"],
+          ["Net Weight", "1100 kg"],
+          ["Gross Weight", "1200 kg"],
+        ],
+      },
+    ],
   },
   {
     id: "s12-ult-530",
@@ -195,15 +370,48 @@ export const catalogProducts = [
     price: "₹ 35,00,000/Piece",
     image: "/products/printers/s12-ult-530.webp",
     description:
-      "SPT 5000 mm (16.4 ft) high-resolution solvent printer with 12 print heads, 1440x1440 dpi max resolution, 260 m²/hr speed, and 1-year warranty.",
-    specs: {
-      "Print Width": "5000 mm (16.4 ft)",
-      "Printheads": "12 Print Heads",
-      "Print Speed": "Up to 260 m²/hr",
-      "Max Resolution": "1440 x 1440 dpi",
-      "Ink Type": "Solvent (CMYK)",
-      "Warranty": "1 Year",
-    },
+      "SPT 5296 mm (5.3m) ultra-high-speed industrial solvent printer with 12 KM1024i print heads, maglev drive, 2 pcs 7000mm unbroken whole THK linear guide rails, negative pressure ink system, and BYHX board.",
+    specGroups: [
+      {
+        title: "Overview & Core Configuration",
+        rows: [
+          ["Machine Type", "Ultra-High-Speed Wide-Format Solvent Printer (5300mm class)"],
+          ["Head Model", "KM1024i-13PL / KM1024i-30PL"],
+          ["Printhead Quantity", "12 Printheads"],
+          ["Print Width", "5296 mm (5.3 meters)"],
+          ["Peak Output", "Up to 900 m²/h (KM-HS1000 1pass)"],
+          ["Ink System", "Negative pressure ink system"],
+          ["Control Board", "BYHX"],
+        ],
+      },
+      {
+        title: "Print Speed & Pass Modes",
+        rows: [
+          ["KM-HS1000 (1 Pass)", "360 × 360 dpi — Up to 900 m²/h | 480 × 360 dpi — Up to 720 m²/h"],
+          ["KM-HS1000 (2 Pass)", "360 × 720 dpi — Up to 420 m²/h | 480 × 720 dpi — Up to 360 m²/h"],
+        ],
+      },
+      {
+        title: "Technical Specifications",
+        rows: [
+          ["Drop Volume", "13PL / 30PL"],
+          ["RIP Software", "Ultra Print / Main Top / Photo Print"],
+          ["Drying System", "Infrared-heater fan with segmented intelligent infrared heating"],
+          ["Electricity Requirement", "220V / 60A / 50Hz"],
+          ["Machine Max Power", "25,200W (Printing: 1,700W, Front & Rear Heater: 5,500W, IR Heater: 18,000W)"],
+          ["Configuration", "Touch screen & bracket, maglev, Segmented intelligent IR heating, 2 pcs 7000mm THK linear guide rail"],
+        ],
+      },
+      {
+        title: "Dimensions & Weight",
+        rows: [
+          ["Machine Body Size", "7530 × 1050 × 1835 mm (L×W×H)"],
+          ["Package Size", "7850 × 1200 × 2100 mm (L×W×H)"],
+          ["Net Weight", "2700 kg"],
+          ["Gross Weight", "3000 kg"],
+        ],
+      },
+    ],
   },
   {
     id: "t8-512i",
@@ -212,15 +420,48 @@ export const catalogProducts = [
     price: "₹ 10,50,000/Piece",
     image: "/products/printers/t8-320.webp",
     description:
-      "SPT 3200 mm (10.5 ft) solvent printer with 8 print heads, 260 m²/hr speed, 480x720 dpi resolution, 30 pl droplet volume, and 1-year warranty.",
-    specs: {
-      "Print Width": "3200 mm (10.5 ft)",
-      "Printheads": "8 x KM512i",
-      "Print Speed": "Up to 260 m²/hr",
-      "Resolution": "480 x 720 dpi",
-      "Drop Volume": "30 PL",
-      "Warranty": "1 Year",
-    },
+      "SPT 3300 mm solvent printer with 8 KM512i-30PL print heads, up to 280 m²/h print speed, negative pressure ink system, BYHX board, and infrared-heater fan drying.",
+    specGroups: [
+      {
+        title: "Overview & Core Configuration",
+        rows: [
+          ["Machine Type", "Wide-Format Roll-to-Roll Solvent Printer (3300mm class)"],
+          ["Head Model", "KM512i-30PL"],
+          ["Printhead Quantity", "8 Printheads"],
+          ["Print Width", "3300 mm (3.3 meters)"],
+          ["Peak Output", "Up to 280 m²/h (2pass 360×360dpi)"],
+          ["Ink System", "Negative pressure ink system"],
+          ["Control Board", "BYHX"],
+        ],
+      },
+      {
+        title: "Print Speed & Pass Modes",
+        rows: [
+          ["KM512i-30PL (2 Pass)", "360 × 360 dpi — Up to 280 m²/h | 480 × 360 dpi — Up to 280 m²/h"],
+          ["KM512i-30PL (3 Pass)", "360 × 540 dpi — Up to 180 m²/h | 480 × 540 dpi — Up to 140 m²/h"],
+          ["KM512i-30PL (4 Pass)", "480 × 720 dpi — Up to 110 m²/h"],
+        ],
+      },
+      {
+        title: "Technical Specifications",
+        rows: [
+          ["Drop Volume", "30PL"],
+          ["RIP Software", "Ultra Print / Main Top / Photo Print"],
+          ["Drying System", "Infrared-heater fan"],
+          ["Electricity Requirement", "220V / 60A / 50Hz"],
+          ["Machine Max Power", "9,095W (Printing: 1,145W, Front & Rear Heater: 3,750W, IR Heater: 4,200W)"],
+        ],
+      },
+      {
+        title: "Dimensions & Weight",
+        rows: [
+          ["Machine Body Size", "4450 × 940 × 1300 mm (L×W×H)"],
+          ["Package Size", "5050 × 750 × 1130 mm (L×W×H)"],
+          ["Net Weight", "875 kg"],
+          ["Gross Weight", "975 kg"],
+        ],
+      },
+    ],
   },
 
   // Silicone Sealants Adhesives
@@ -232,6 +473,25 @@ export const catalogProducts = [
     image: "/products/gallery/img_3089.webp",
     description:
       "280 ml black acrylic sealant cartridge with anti-fungus properties for filling cracks and crevices on interior and exterior surfaces.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Interior Application"],
+          ["Colors", "White, Black"],
+          ["Pack Size", "280ml Cartridge"],
+          ["MRP", "₹ 250"],
+          ["Box Qty.", "25 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Crack Filling, Paintable Finish, Frame Finishing"],
+          ["Applications", "Crack filling in walls, doors & windows; joints between skirting boards & floor"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-acetic-white",
@@ -241,6 +501,25 @@ export const catalogProducts = [
     image: "/products/gallery/img_3090.webp",
     description:
       "Saint-Gobain general-purpose (GP) white acetic silicone sealant in a 260 ml cartridge offering an anti-fungal bond across multiple surfaces.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Interior Application"],
+          ["Colors", "Transparent, White, Black"],
+          ["Pack Size", "260ml Cartridge"],
+          ["MRP", "₹ 350"],
+          ["Box Qty.", "25 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Wet Area Sealing, Economical, Resist Mold Growth"],
+          ["Applications", "Kitchen corners, storage compartments, modular counter, bathtub, shower cubicle, wash basin, exhaust windows, doors & tiles"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-weatherproof-neutral",
@@ -250,6 +529,25 @@ export const catalogProducts = [
     image: "/products/gallery/img_3094.webp",
     description:
       "Saint-Gobain 280 ml black high-performance neutral weatherproof silicone sealant for interior and exterior construction joints and weather sealing.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Exterior and Interior Application"],
+          ["Colors", "Transparent, White, Black, Light Grey, Dark Grey, Light Brown, Dark Brown"],
+          ["Pack Size", "280ml Cartridge / 590ml Sausage"],
+          ["MRP", "280ml: ₹450–₹500 | 590ml Sausage: ₹800"],
+          ["Box Qty.", "25 Pcs (Cartridge) / 12 Pcs (Sausage)"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Leak Protection, Durable Joints, Weather Shield"],
+          ["Applications", "Weatherproofing facade joints & cladding, sealing expansion & construction joints, window/door frames, aluminium, uPVC & glass panels"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-pu-foam",
@@ -257,8 +555,29 @@ export const catalogProducts = [
     name: "Tek Bond Polyurethane Expanding Foam Sealant",
     price: "₹ 311/Piece",
     image: "/products/gallery/img_3088.webp",
+    images: ["/products/gallery/img_3088.webp", "/products/adhesives/pu-foam.webp"],
     description:
       "Saint-Gobain 750 ml dual-valve general-purpose polyurethane expanding foam for sealing gaps in door frames, wall joints, and pipe penetrations on brick, metal, and concrete.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Interior Application"],
+          ["Colors", "Beige, Pink (Fire Grade)"],
+          ["Grades", "General Purpose, High Performance, High Yield & Fire Retardant"],
+          ["Pack Size", "750ml Can"],
+          ["MRP", "₹850 (GP) | ₹950 (HP) | ₹1200 (HY) | ₹1450 (Fire Grade)"],
+          ["Box Qty.", "12 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Gap Filling, Thermal Insulation, Sound Insulation"],
+          ["Applications", "Wood, glass, metal, concrete, stone, ACP, ducts & vents, insulation of wall panels, corrugated sheets, roof tiles, door & window frames"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-window-door",
@@ -268,6 +587,25 @@ export const catalogProducts = [
     image: "/products/gallery/img_3086.webp",
     description:
       "280 ml white acrylic sealant providing a weather-proof finish for sealing window and door frames, siding, and trim indoors and outdoors.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Exterior and Interior Application"],
+          ["Color", "White"],
+          ["Pack Size", "280ml Cartridge"],
+          ["MRP", "₹ 400"],
+          ["Box Qty.", "25 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Leak Protection, Aesthetic Finish, Dust Barrier"],
+          ["Applications", "Door & window, ceiling & wall joints, ducts & vents, siding & trims"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-fixmirror",
@@ -277,6 +615,25 @@ export const catalogProducts = [
     image: "/products/gallery/img_3082.webp",
     description:
       "280 ml solvent-free, moisture-cure silicone paste adhesive formulated for mounting mirrors onto concrete, walls, and plastic.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Interior Application"],
+          ["Color", "Transparent"],
+          ["Pack Size", "280ml Cartridge"],
+          ["MRP", "₹ 750"],
+          ["Box Qty.", "25 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Mirror Safe, Strong Hold, Clean Fixing"],
+          ["Applications", "Fixing mirrors on walls & panels without damaging mirror backing; bathrooms & lacquered glass bonding"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-nailfix",
@@ -286,6 +643,25 @@ export const catalogProducts = [
     image: "/products/gallery/img_3083.webp",
     description:
       "280 ml high-strength SBR paste adhesive designed to replace nails and bolts on stone, aluminum, wood, masonry, tiles, steel, glass, and concrete.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Interior Application (Not recommended for mirror pasting)"],
+          ["Color", "Beige"],
+          ["Pack Size", "280ml Cartridge"],
+          ["MRP", "₹ 400"],
+          ["Box Qty.", "12 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Strong Hold, Clean Fixing"],
+          ["Applications", "Metal frames, ACP panels, baseboards, plywood, brick, stone, granite, tile, decorations, DIY & repair work"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-neutral-white",
@@ -295,6 +671,25 @@ export const catalogProducts = [
     image: "/products/gallery/img_3085.webp",
     description:
       "Saint-Gobain 280 ml white neutral-cure silicone sealant for bathrooms, kitchens, glazing, automotive, HVAC ducting, and general weather sealing.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Interior Application"],
+          ["Colors", "Transparent, White, Black"],
+          ["Pack Size", "270ml Cartridge"],
+          ["MRP", "₹ 400"],
+          ["Box Qty.", "25 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Aesthetic Finish, Metal Safe, Waterproof Sealing"],
+          ["Applications", "Tiles, ceramics, glazed bricks, sealing gaps in bathrooms, kitchens & windows, stainless steel, aluminium, painted woods"],
+        ],
+      },
+    ],
   },
 
   // Polyurethane Sealant
@@ -306,6 +701,25 @@ export const catalogProducts = [
     image: "/products/gallery/img_3087.webp",
     description:
       "Saint-Gobain 600 ml sausage-pack high-performance polyurethane adhesive and gap filler for construction and industrial sealing.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Construction Application"],
+          ["Colors", "White, Grey, Black"],
+          ["Pack Size", "600ml Sausage"],
+          ["MRP", "₹ 800"],
+          ["Box Qty.", "12 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Flexible Sealing, Water Protection, Durable Joints"],
+          ["Applications", "Concrete, stone, wood, metal, glass, ACP panel, facade joints, expansion joints"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-pu40",
@@ -315,6 +729,25 @@ export const catalogProducts = [
     image: "/products/gallery/img_3095.webp",
     description:
       "Saint-Gobain 600 ml high-strength polyurethane adhesive and sealant for bonding ceramic, porcelain, wood, metal, concrete, glass, and marble.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Industrial and Automotive Application"],
+          ["Colors", "White, Black"],
+          ["Pack Size", "600ml Sausage"],
+          ["MRP", "₹ 800"],
+          ["Box Qty.", "12 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Strong Bonding, Vibration Resistance, Flexible Seal"],
+          ["Applications", "Wood, metal, glass, windshield pasting, air conditioning, refrigerating chambers, automotive bodyworks, seam sealant, bodywork & trunks"],
+        ],
+      },
+    ],
   },
 
   // Sprays, Hot Melt, Tapes & Hybrid
@@ -326,6 +759,24 @@ export const catalogProducts = [
     image: "/products/gallery/img_3091.webp",
     description:
       "Saint-Gobain 350 ml quick-drying acrylic aerosol spray paint available in general and special colors for versatile surface finishing.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Range", "General Purpose, Special Colour, Metallic, High Temperature"],
+          ["Pack Size", "400ml"],
+          ["MRP", "₹ 350 (General Purpose) | ₹ 425 (Special / Metallic / High Temp)"],
+          ["Box Qty.", "12 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Smooth Coating, Fresh Finish, Quick Drying, Heat Resistance (High Temp)"],
+          ["Applications", "Multi-surface metal, wood, furniture, automotive, and decorative finishing"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-hot-melt",
@@ -344,6 +795,25 @@ export const catalogProducts = [
     image: "/products/gallery/img_3093.webp",
     description:
       "160 ml mineral-oil multi-purpose aerosol spray that prevents rust, displaces moisture, lubricates moving parts, stops squeaks, and frees seized components.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Residential and Commercial Application"],
+          ["Color", "Transparent"],
+          ["Pack Size", "100ml / 450ml"],
+          ["MRP", "₹ 185 (100ml) | ₹ 550 (450ml)"],
+          ["Box Qty.", "48 Pcs (100ml) | 12 Pcs (450ml)"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Rust Release, Lubricates Rusted Parts, Easy Maintenance"],
+          ["Applications", "Ferrous metal surfaces, nuts & hinges, industrial applications"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-ms-hybrid",
@@ -353,15 +823,50 @@ export const catalogProducts = [
     image: "/products/gallery/img_3084.webp",
     description:
       "Saint-Gobain MS polymer hybrid sealant for high-strength interior, exterior, and automotive bonding across metal, concrete, masonry, glass, stone, and mirrors.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Application Type", "Bonding and Sealing Application"],
+          ["Colors", "White, Black"],
+          ["Pack Size", "280ml Cartridge / 600ml Sausage"],
+          ["MRP", "₹ 750 (Cartridge) | ₹ 950 (Sausage)"],
+          ["Box Qty.", "12 Pcs"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Multi-Surface Bonding, Strong Hold, Flexible Bond"],
+          ["Applications", "Interior & exterior building bonding, bus/truck/trailer skin bonding, composites, metals, wood, FRP, glass, concrete, masonry & brick stone"],
+        ],
+      },
+    ],
   },
   {
     id: "tekbond-foam-tape",
     category: "Double Sided Tape",
     name: "Tek Bond Double Sided Foam Tape",
-    price: "₹ 97/Roll",
+    price: "₹ 100/Roll",
     image: "/products/gallery/img_3096.webp",
     description:
       "12 mm (0.5 inch) x 10 m PE double-sided foam mounting tape offering strong adhesion for construction and industrial assembly.",
+    specGroups: [
+      {
+        title: "Overview & Packaging",
+        rows: [
+          ["Colors", "Transparent, Grey (Acrylic Foam Tape)"],
+          ["Pack Sizes", "12mm×1.1mm×7.5m, 18mm×1mm×10m, 8mm×2mm×5m, 12mm×1mm×10m, 10mm×2mm×5m, 8mm×1mm×10m, 12mm×2mm×5m"],
+        ],
+      },
+      {
+        title: "Key Features & Applications",
+        rows: [
+          ["Key Features", "Quick Bonding, Clean Finish"],
+          ["Applications", "Wood, metal & glass surfaces; bonding emblem, name plate, plastic panels to metal frame, ACP"],
+        ],
+      },
+    ],
   },
 
   // Printing Ink & New Items
@@ -370,16 +875,18 @@ export const catalogProducts = [
     category: "Printing Ink",
     name: "Solvent Ink",
     price: "₹ 650/Litre",
-    image: "/products/printers/hp-pro-320.webp",
+    image: "/products/inks/ink1.webp",
+    images: ["/products/inks/ink1.webp", "/products/inks/ink2.webp"],
     description:
       "CMYK solvent ink compatible with Konica 512i 30 PL print heads for printing on canvas, backlit film, one-way vision, flex, and vinyl.",
   },
   {
     id: "flex-solvent-ink",
-    category: "New Items",
+    category: "Printing Ink",
     name: "Flex Solvent Ink",
-    price: "Request Quote",
-    image: "/products/printers/hp-pro-plus-320-mh.webp",
+    price: "₹ 650/Litre",
+    image: "/products/inks/ink1.webp",
+    images: ["/products/inks/ink1.webp", "/products/inks/ink2.webp"],
     description:
       "High-density flex solvent ink formulated for outdoor banners and large-format signage.",
   },
@@ -390,7 +897,8 @@ export const catalogProducts = [
     category: "Bags",
     name: "College Bag",
     price: "₹ 350/Piece",
-    image: null,
+    image: "/products/bags/collegebag.webp",
+    images: ["/products/bags/collegebag.webp", "/products/bags/collegebag1.webp"],
     description:
       "Customizable durable backpack with dedicated laptop compartment and organized storage for books, stationery, and daily student essentials.",
   },
@@ -399,7 +907,7 @@ export const catalogProducts = [
     category: "Bags",
     name: "Traveller Bags",
     price: "₹ 350/Piece",
-    image: null,
+    image: "/products/bags/travellerbag.webp",
     description:
       "35 L water-resistant men's travel backpack with spacious, organized compartments for clothing and essentials on short trips or business travel.",
   },
@@ -408,7 +916,8 @@ export const catalogProducts = [
     category: "Bags",
     name: "Gym Bag",
     price: "₹ 250/Piece",
-    image: null,
+    image: "/products/bags/gymbag.webp",
+    images: ["/products/bags/gymbag.webp", "/products/bags/gymbag1.webp"],
     description:
       "Unisex barrel-style gym bag made from durable materials to hold workout clothes, shoes, towels, and water bottles.",
   },
@@ -417,7 +926,7 @@ export const catalogProducts = [
     category: "Bags",
     name: "Luggage Bags",
     price: "₹ 350/Piece",
-    image: null,
+    image: "/products/bags/gymbag1.webp",
     description:
       "Soft-body trolley luggage bag offering secure, organized storage for business trips, vacations, and long-distance travel.",
   },
@@ -426,16 +935,17 @@ export const catalogProducts = [
     category: "Bags",
     name: "Kids School Bag",
     price: "₹ 300/Piece",
-    image: null,
+    image: "/products/bags/schoolbagboy.webp",
+    images: ["/products/bags/schoolbagboy.webp", "/products/bags/schoolbaggirl.webp"],
     description:
       "Water-resistant school bag with 3 to 5 pockets, water bottle holder, multiple color options, and custom logo/name printing or embroidery.",
   },
   {
     id: "laptop-backpack",
-    category: "Laptop Bag",
+    category: "Bags",
     name: "Laptop Backpack",
     price: "₹ 350/Piece",
-    image: null,
+    image: "/products/bags/laptopbag.webp",
     description:
       "Customizable durable laptop backpack featuring logo printing option and a dedicated padded compartment to protect laptops and daily accessories.",
   },
