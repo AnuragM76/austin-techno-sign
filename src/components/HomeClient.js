@@ -212,7 +212,14 @@ export default function HomeClient() {
         <div className="container">
           <div className="footer-grid">
             <div>
-              <div className="footer-brand">{siteConfig.logoText}</div>
+              <div className="footer-brand" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <img
+                  src="/logo.jpeg"
+                  alt={siteConfig.companyName}
+                  style={{ height: "36px", width: "auto", borderRadius: "6px", objectFit: "contain" }}
+                />
+                <span>{siteConfig.logoText}</span>
+              </div>
               <p>Since {siteConfig.founded} &bull; GST: {siteConfig.gst}</p>
               <div className="social-links" style={{ marginTop: "16px" }}>
                 <a href="#facebook" aria-label="Facebook">f</a>
