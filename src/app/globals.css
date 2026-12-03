@@ -739,7 +739,7 @@ button, input, select, textarea {
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -747,6 +747,7 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   margin-bottom: 16px;
+  min-width: 0;
 }
 
 .form-group.full-width {
