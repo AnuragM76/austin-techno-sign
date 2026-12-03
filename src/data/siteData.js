@@ -62,7 +62,7 @@ export const homeCategories = [
     id: "silicone-sealants",
     title: "Silicone Sealants & Adhesives",
     categoryKey: "Silicone Sealants Adhesives",
-    image: "/products/adhesives/pu-foam.webp",
+    image: "/products/gallery/img_3085.webp",
     description:
       "Saint-Gobain Tekbond acetic, neutral-cure, weatherproof, acrylic, mirror-fix, and PU expanding foam sealants.",
     count: "8 Products",
@@ -71,7 +71,7 @@ export const homeCategories = [
     id: "polyurethane-sealants",
     title: "Polyurethane Sealants",
     categoryKey: "Polyurethane Sealant",
-    image: "/products/adhesives/pu-foam.webp",
+    image: "/products/gallery/img_3087.webp",
     description:
       "High-strength PU25 and PU40 sausage-pack polyurethane adhesives for construction, stone, metal, and glass.",
     count: "2 Products",
@@ -89,7 +89,7 @@ export const homeCategories = [
     id: "industrial-sprays-tapes",
     title: "Sprays, Hot Melt & Tapes",
     categoryKey: "Spray Paint",
-    image: "/products/adhesives/pu-foam.webp",
+    image: "/products/gallery/img_3091.webp",
     description:
       "Tekbond Super Color spray paint, 6-in-1 rust penetrant, EVA hot melt granules, MS hybrid sealant, and foam tapes.",
     count: "5 Products",
